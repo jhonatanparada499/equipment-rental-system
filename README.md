@@ -44,8 +44,8 @@ REPORTS/DASHBOARD
 
 ### Scheme Tables
 ITEMS
-| Item_ID(AUTOMATIC) | Price_Per_Minute | Price_Hourly | Price_Daily | Price_Weekly | Price_Monthly |
-| - | - | - | - | - | - |
+| ID(AUTOMATIC) | Name | Price_Per_Minute | Price_Hourly | Price_Daily | Price_Weekly | Price_Monthly |
+| - | - | - | - | - | - |- |
 
 ## Sources
 - [16 Steps to Implement Equipment Rental Software](https://www.assetinfinity.com/blog/equipment-rental-rental-asset-tracking-software#step-1-register-rental-assets)
