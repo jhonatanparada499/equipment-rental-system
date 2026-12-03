@@ -2,24 +2,50 @@
 
 ## Table of Contents
 * [Scope](#Scope)
+  * Inputs
+  * Outputs
+  * Core Features
+  * Additional Features
+  * Scheme Tables
 * [Sources](#Sources)
-* [High-Level Design](#High-LevelDesign)
+* [High-Level Design](#High-Level-Design)
+* [Low-Level Diagram](#Low-Level-Diagram)
 
 ## Scope
-Inputs: User typing(integers, double, strings, and lines) & csv files.  
-Outputs: console output & modified csv files.  
-Core Features:
-- Adding items ([^1], page 3) ([^2], Step 2: Adding Items).
-- Search items ([^1], page 3)
-- Compare items ([^1], page 3)
+### Inputs
 
+User typing(integers, double, strings, and lines) & csv files.  
+
+### Outputs
+
+Console output & modified csv files.  
+
+### Core Features
+ITEMS
+- Adding items ([^1], page 3) ([^2], Step 2: Adding Items)
+- Display items ([^2], Step 2: Adding Items)
+- Search items ([^2], Step 2: Adding Items)
+
+ORDERS
 - Create an order ([^1], page 3) ([^2], Step 5: Create and Manage Your First Order)
-- Compare orders ([^1], page 3)
+- Display orders ([^2])
+- Search orders ([^2])
 
-- Display reports ([^1], page 3)
-- Calculate order totals ([^1], page 3)
+REPORTS/DASHBOARD
+- Display order totals ([^1], page 3)
+- Display items totals
 
-Constraints: 
+### Additional Features
+- ITEMS
+  - Compare items ([^1], page 3)
+
+- ORDERS
+  - Compare orders ([^1], page 3)
+
+### Scheme Tables
+ITEMS
+| Item_ID(AUTOMATIC) | Price_Per_Minute | Price_Hourly | Price_Daily | Price_Weekly | Price_Monthly |
+| - | - | - | - | - | - |
 
 ## Sources
 - [16 Steps to Implement Equipment Rental Software](https://www.assetinfinity.com/blog/equipment-rental-rental-asset-tracking-software#step-1-register-rental-assets)
