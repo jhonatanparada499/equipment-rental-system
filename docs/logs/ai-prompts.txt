@@ -1,0 +1,31 @@
+LLM: Gemini
+DATE: 12-03-2026
+PROMPTER: Jhonatan Parada
+PROMPT: let's say I was given a project to build using cpp. what is the very first thing to do? I know is not coding. It has to be planning. But, what do we create? what is that thing called? some say "high level diagram" others say "uml diagram."
+
+ANSWER:   The very first thing to create is a Software Requirements Specification (SRS) or a plain-text design document, not a diagram. Before you draw any boxes or write a single line of C++, you need to define what the program actually needs to do in plain English.
+Diagrams like High-Level Design (HLD) and UML come right after. Here is the exact order of what you create when starting a C++ project from scratch:
+
+1. Requirements & Scope (What it does)
+
+Before worrying about C++ classes or architecture, write a simple checklist or document answering:
+• Inputs & Outputs: What goes into the program (user typing, files, network) and what comes out?
+• Core Features: What are the exact rules? (e.g., "The user can add a record, search by ID, and save to a .csv file.")
+• Constraints: Does it need to run on Linux and Windows? Are there memory or speed limits?
+
+2. High-Level Design (HLD) / System Architecture (The big picture)
+
+Once you know what to build, you draw a High-Level Architecture Diagram (often just boxes and arrows on paper or a whiteboard).
+• What it shows: The major modules or layers of your app and how data flows between them.
+• Example: [User Interface / CLI] \(\rightarrow \) [Data Manager] \(\rightarrow \) [File Storage].
+• Why it matters: It keeps your code modular so you don't accidentally dump everything into main.cpp.
+
+3. Low-Level Design (LLD) / UML Diagrams (The C++ blueprint)
+
+This is where UML (Unified Modeling Language) comes in. Because C++ relies heavily on Object-Oriented Programming (OOP) and strict memory management, this step translates your big-picture boxes into actual C++ code structures.
+• UML Class Diagram: The most common diagram for C++. It maps out your exact class and struct names, their member variables (with data types), their methods, and how they relate (inheritance, composition).
+• Sequence Diagram / Flowchart: Used if a specific algorithm or process is tricky (e.g., tracing how a login request gets validated step-by-step).
+
+4. Project Skeleton & Build Setup (The C++ environment)
+
+Before writing logic, you set up your folder structure (src/, include/, tests/) and your build system (like a CMakeLists.txt file) so you have a clean, compiling empty project ready to go.
