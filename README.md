@@ -1,6 +1,15 @@
 # Equipment Rental System
 
-## Sources
+## Table of Contents
+* [Scope](#Scope)
+* [Sources](#Sources)
+* [High-Level Design](#High-LevelDesign)
+
+## Scope
+Inputs: User typing(integers, double, strings, and lines) & csv files.  
+Outputs: console output & modified csv files.  
+Features:
+- Adding items [^CSCI 272 — Final Capstone Project, page 3][^Get Started with EZRentOut: The EZ Way to Manage Rentals!, Step 2: Adding Items]
 
 - [16 Steps to Implement Equipment Rental Software](https://www.assetinfinity.com/blog/equipment-rental-rental-asset-tracking-software#step-1-register-rental-assets)
 - [Worflow used by RentOut Example](https://ezo.io/ezrentout/docs/get-started-with-ezrentout-the-ez-way-to-manage-rentals/)
