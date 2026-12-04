@@ -31,9 +31,11 @@ ORDERS
 - Display orders ([^2])
 - Search orders ([^2])
 
-REPORTS/DASHBOARD
+DASHBOARD
 - Display order totals ([^1], page 3)
 - Display items totals
+- Display active orders
+- Display orders rented-out revenue
 
 ### Additional Features
 - ITEMS
