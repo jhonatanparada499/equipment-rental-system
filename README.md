@@ -43,9 +43,17 @@ REPORTS/DASHBOARD
   - Compare orders ([^1], page 3)
 
 ### Scheme Tables
-ITEMS
-| ID(AUTOMATIC) | Name | Price_Per_Minute | Price_Hourly | Price_Daily | Price_Weekly | Price_Monthly |
-| - | - | - | - | - | - |- |
+#### ITEMS
+
+Item types: Assets, (future: Asset Stock, Inventory). Ideally, each item type would have a different table scheme.  
+
+Asset
+| ID(AUTOMATIC) | Name | State | Custody | Price_Per_Minute | Price_Hourly | Price_Daily | Price_Weekly | Price_Monthly |
+| - | - | - | - | - | - |- | - | - |
+
+States: Maintenance, Available, Rented Out.
+
+#### ORDERS
 
 ## Sources
 - [16 Steps to Implement Equipment Rental Software](https://www.assetinfinity.com/blog/equipment-rental-rental-asset-tracking-software#step-1-register-rental-assets)
