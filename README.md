@@ -60,7 +60,8 @@ Main screen
 3. Delete an asset
 4. Back
 
-- Display assets screen
+- Display assets screen  
+
 ID, Name, State, Custody, Price Per Minute, Price Hourly, Price Daily, Price Weekly, Price Monthly  
 
 (Asset States examples: Maintenance, Available, Rented Out.)  
