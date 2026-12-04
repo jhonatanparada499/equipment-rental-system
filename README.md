@@ -53,6 +53,31 @@ ITEMS
 - [Console Interface Example using Car Rental System](https://github.com/ayush-saklani/car-rental-system)
 - [UML BEST PRACTICE: 5 RULES FOR BETTER UML DIAGRAMS](https://bellekens.com/2012/02/21/uml-best-practice-5-rules-for-better-uml-diagrams/)
 - [UML Class Diagram Tutorial](https://www.visual-paradigm.com/guide/uml-unified-modeling-language/uml-class-diagram-tutorial/)
+### TUI draft
+#### ITEMS
+Main screen
+1. Dashboard
+2. Items
+3. Orders
+
+Items screen
+1. Assets
+2. Back
+
+Assets screen
+1. Display assets
+2. Create new asset
+3. Edit existing asset
+4. Back
+
+#### ORDERS
+1. Add order
+2. Display orders
+3. Back
+
+#### DASHBOARD
+1. Display Summary
+2. Back
 
 ## Footnotes
 [^1]: CSCI 272 — Final Capstone Project
