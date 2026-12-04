@@ -2,12 +2,15 @@
 
 ## Table of Contents
 * [Scope](#Scope)
-  * Inputs
-  * Outputs
-  * Core Features
-  * Additional Features
-  * Scheme Tables
+  * [Inputs](#Inputs)
+  * [Outputs](#Outputs)
+  * [Core Features](#Core-Features)
+  * [Additional Features](#Additional-Features)
+  * [Scheme Tables](#Scheme-Tables)
+* [TUI Flow](#TUI-Flow)
+* [Scheme Tables](#Scheme-Tables)
 * [Sources](#Sources)
+* [Future Features](#Future-Features)
 * [High-Level Design](#High-Level-Design)
 * [Low-Level Diagram](#Low-Level-Diagram)
 
