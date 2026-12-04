@@ -139,6 +139,10 @@ Orders Completed ($)               $32.00
 - It would make sense to add a customers table scheme as well as a customer class
 - Future item types: Asset Stock, Inventory. Ideally, each item type would have a different table scheme.  
 
+| |
+| :--- |
+| Your **formatted** text inside a bordered box. |
+
 ## Footnotes
 [^1]: CSCI 272 — Final Capstone Project
 [^2]: Get Started with EZRentOut: The EZ Way to Manage Rentals!
