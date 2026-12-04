@@ -135,6 +135,8 @@ Orders Completed ($)               $32.00
 - [Console Interface Example using Car Rental System](https://github.com/ayush-saklani/car-rental-system)
 - [UML BEST PRACTICE: 5 RULES FOR BETTER UML DIAGRAMS](https://bellekens.com/2012/02/21/uml-best-practice-5-rules-for-better-uml-diagrams/)
 - [UML Class Diagram Tutorial](https://www.visual-paradigm.com/guide/uml-unified-modeling-language/uml-class-diagram-tutorial/)
+- [UML class diagrams](https://www.drawio.com/docs/diagram-types/uml/class-diagrams/)
+
 ## Future Features
 - It would make sense to add a customers table scheme as well as a customer class
 - Future item types: Asset Stock, Inventory. Ideally, each item type would have a different table scheme.  
