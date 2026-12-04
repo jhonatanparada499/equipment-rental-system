@@ -1,5 +1,7 @@
 # Equipment Rental System
 
+![UML Diagram](./docs/imgs/uml-diagram.png)
+
 ## Table of Contents
 * [Scope](#Scope)
   * [Inputs](#Inputs)
