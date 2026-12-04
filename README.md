@@ -57,11 +57,14 @@ Main screen
 1. Assets
 2. Back
 
-- Assets screen
+| Assets screen |
+| :--- |
+|
 1. Display assets
 2. Create new asset
 3. Delete an asset
 4. Back
+|
 
 - Display assets screen  
 
