@@ -65,7 +65,8 @@ ID, Name, State, Custody, Price Per Minute, Price Hourly, Price Daily, Price Wee
 
 (Asset States examples: Maintenance, Available, Rented Out.)  
 
-- Create new asset screen
+- Create new asset screen  
+
 Name: [The Name]  
 Price per minute: [The price]  
 Price hourly: [The price]  
@@ -73,7 +74,8 @@ Price daily: [The price]
 Price weekly: [The price]  
 Price monthly: [The price]  
 
-- Delete an asset screen
+- Delete an asset screen  
+
 Asset ID to delete: [The asset ID]  
 
 #### ORDERS
@@ -82,12 +84,14 @@ Asset ID to delete: [The asset ID]
 3. Delete an order
 4. Back
 
-- Display orders screen
+- Display orders screen  
+
 ID, Item Name, Duration, Rent Out Date, Return Date, Customer, Price Rate, Price  
 
 (Applied rate example entry: $100.00/Day)  
 
-- Add new order screen
+- Add new order screen  
+
 Customer: [The customer]  
 Rent out date: [The date]  
 Return date: [The date]  
@@ -95,13 +99,15 @@ Item ID: [The item ID]
 Price Rate (1. Per minute, 2. Hourly, 3. Daily, 4. Weekly, 5. Monthly): [The number]  
 
 - Delete an order screen
+
 Order ID to delete: [The order ID]  
 
 #### DASHBOARD
 1. Display Summary
 2. Back
 
-- Display summary screen
+- Display summary screen  
+
 Overall Stats  
 Active orders                           4  
 Past orders                           300  
