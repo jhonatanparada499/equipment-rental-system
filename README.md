@@ -33,7 +33,6 @@ ORDERS
 
 DASHBOARD
 - Display order totals ([^1], page 3)
-- Display items totals
 - Display active orders
 - Display orders rented-out revenue
 
@@ -44,18 +43,81 @@ DASHBOARD
 - ORDERS
   - Compare orders ([^1], page 3)
 
-### Scheme Tables
+### TUI Flow
+Main screen
+1. Dashboard
+2. Items
+3. Orders
+4. Exit
+
 #### ITEMS
+1. Assets
+2. Back
 
-Item types: Assets, (future: Asset Stock, Inventory). Ideally, each item type would have a different table scheme.  
+- Assets screen
+1. Display assets
+2. Create new asset
+3. Delete an asset
+4. Back
 
-Asset
-| ID(AUTOMATIC) | Name | State | Custody | Price_Per_Minute | Price_Hourly | Price_Daily | Price_Weekly | Price_Monthly |
-| - | - | - | - | - | - |- | - | - |
+- Display assets screen
+ID, Name, State, Custody, Price Per Minute, Price Hourly, Price Daily, Price Weekly, Price Monthly
 
-States: Maintenance, Available, Rented Out.
+(Asset States examples: Maintenance, Available, Rented Out.)
+
+- Create new asset screen
+Name: [The Name]
+Price per minute: [The price]
+Price hourly: [The price]
+Price daily: [The price]
+Price weekly: [The price]
+Price monthly: [The price]
+
+- Delete an asset screen
+Asset ID to delete: [The asset ID]
 
 #### ORDERS
+1. Display orders
+2. Add new order
+3. Delete an order
+4. Back
+
+- Display orders screen
+ID, Item Name, Duration, Rent Out Date, Return Date, Customer, Price Rate, Price
+
+(Applied rate example entry: $100.00/Day)
+
+- Add new order screen
+Customer: [The customer]
+Rent out date: [The date]
+Return date: [The date]
+Item ID: [The item ID]
+Price Rate (1. Per minute, 2. Hourly, 3. Daily, 4. Weekly, 5. Monthly): [The number]
+
+- Delete an order screen
+Order ID to delete: [The order ID]
+
+#### DASHBOARD
+1. Display Summary
+2. Back
+
+- Display summary screen
+Overall Stats
+Active orders                           4
+Past orders                           300
+
+Overall Stats
+Orders Rented Out ($)           $1,496.00
+Orders Completed ($)               $32.00
+
+### Scheme Tables
+#### ITEMS
+| id(automatic) | name | custody | price_per_minute | price_hourly | price_daily | price_weekly | price_monthly |
+| - | - | - | - | - | - | - | - |
+
+#### ORDERS
+| id(automatic) | customer | rent_out_date | return_date | item | rate
+| - | - | - | - | - | - |
 
 ## Sources
 - [16 Steps to Implement Equipment Rental Software](https://www.assetinfinity.com/blog/equipment-rental-rental-asset-tracking-software#step-1-register-rental-assets)
@@ -63,31 +125,9 @@ States: Maintenance, Available, Rented Out.
 - [Console Interface Example using Car Rental System](https://github.com/ayush-saklani/car-rental-system)
 - [UML BEST PRACTICE: 5 RULES FOR BETTER UML DIAGRAMS](https://bellekens.com/2012/02/21/uml-best-practice-5-rules-for-better-uml-diagrams/)
 - [UML Class Diagram Tutorial](https://www.visual-paradigm.com/guide/uml-unified-modeling-language/uml-class-diagram-tutorial/)
-### TUI draft
-#### ITEMS
-Main screen
-1. Dashboard
-2. Items
-3. Orders
-
-Items screen
-1. Assets
-2. Back
-
-Assets screen
-1. Display assets
-2. Create new asset
-3. Edit existing asset
-4. Back
-
-#### ORDERS
-1. Add order
-2. Display orders
-3. Back
-
-#### DASHBOARD
-1. Display Summary
-2. Back
+## Future Features
+- It would make sense to add a customers table scheme as well as a customer class
+- Future item types: Asset Stock, Inventory. Ideally, each item type would have a different table scheme.  
 
 ## Footnotes
 [^1]: CSCI 272 — Final Capstone Project
