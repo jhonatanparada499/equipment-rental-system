@@ -61,20 +61,20 @@ Main screen
 4. Back
 
 - Display assets screen
-ID, Name, State, Custody, Price Per Minute, Price Hourly, Price Daily, Price Weekly, Price Monthly
+ID, Name, State, Custody, Price Per Minute, Price Hourly, Price Daily, Price Weekly, Price Monthly  
 
-(Asset States examples: Maintenance, Available, Rented Out.)
+(Asset States examples: Maintenance, Available, Rented Out.)  
 
 - Create new asset screen
-Name: [The Name]
-Price per minute: [The price]
-Price hourly: [The price]
-Price daily: [The price]
-Price weekly: [The price]
-Price monthly: [The price]
+Name: [The Name]  
+Price per minute: [The price]  
+Price hourly: [The price]  
+Price daily: [The price]  
+Price weekly: [The price]  
+Price monthly: [The price]  
 
 - Delete an asset screen
-Asset ID to delete: [The asset ID]
+Asset ID to delete: [The asset ID]  
 
 #### ORDERS
 1. Display orders
@@ -83,32 +83,32 @@ Asset ID to delete: [The asset ID]
 4. Back
 
 - Display orders screen
-ID, Item Name, Duration, Rent Out Date, Return Date, Customer, Price Rate, Price
+ID, Item Name, Duration, Rent Out Date, Return Date, Customer, Price Rate, Price  
 
-(Applied rate example entry: $100.00/Day)
+(Applied rate example entry: $100.00/Day)  
 
 - Add new order screen
-Customer: [The customer]
-Rent out date: [The date]
-Return date: [The date]
-Item ID: [The item ID]
-Price Rate (1. Per minute, 2. Hourly, 3. Daily, 4. Weekly, 5. Monthly): [The number]
+Customer: [The customer]  
+Rent out date: [The date]  
+Return date: [The date]  
+Item ID: [The item ID]  
+Price Rate (1. Per minute, 2. Hourly, 3. Daily, 4. Weekly, 5. Monthly): [The number]  
 
 - Delete an order screen
-Order ID to delete: [The order ID]
+Order ID to delete: [The order ID]  
 
 #### DASHBOARD
 1. Display Summary
 2. Back
 
 - Display summary screen
-Overall Stats
-Active orders                           4
-Past orders                           300
+Overall Stats  
+Active orders                           4  
+Past orders                           300  
 
-Overall Stats
-Orders Rented Out ($)           $1,496.00
-Orders Completed ($)               $32.00
+Overall Stats  
+Orders Rented Out ($)           $1,496.00  
+Orders Completed ($)               $32.00  
 
 ### Scheme Tables
 #### ITEMS
