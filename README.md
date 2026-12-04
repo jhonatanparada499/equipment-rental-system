@@ -40,11 +40,11 @@ DASHBOARD
 - Display orders rented-out revenue
 
 ### Additional Features
-- ITEMS
-  - Compare items ([^1], page 3)
+ITEMS
+ - Compare items ([^1], page 3)
 
-- ORDERS
-  - Compare orders ([^1], page 3)
+ORDERS
+ - Compare orders ([^1], page 3)
 
 ### TUI Flow
 Main screen
