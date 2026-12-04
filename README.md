@@ -142,9 +142,12 @@ Orders Completed ($)               $32.00
 - It would make sense to add a customers table scheme as well as a customer class
 - Future item types: Asset Stock, Inventory. Ideally, each item type would have a different table scheme.  
 
-| Order Screen |
-| :--- |
-| Your **formatted** text inside a bordered box. |
+<fieldset>
+  <legend>Box Title</legend>
+  Text inside a native HTML border box.
+  Text inside a native HTML border box.
+  Text inside a native HTML border box.
+</fieldset>
 
 ## Footnotes
 [^1]: CSCI 272 — Final Capstone Project
