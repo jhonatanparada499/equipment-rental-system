@@ -1,3 +1,8 @@
+LLM: Claude
+DATE: 12-05-2026
+PROMPTER: Jhonatan Parada
+LINK: https://claude.ai/share/ee60599f-f0eb-4221-9e87-d5441aa6b26b
+
 LLM: Gemini
 DATE: 12-03-2026
 PROMPTER: Jhonatan Parada
