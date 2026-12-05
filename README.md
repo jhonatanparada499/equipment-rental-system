@@ -56,22 +56,18 @@ Main screen
 4. Exit
 
 #### ITEMS
-1. Assets
-2. Back
-
-##### Assets screen
-1. Display assets
-2. Create new asset
-3. Delete an asset
+1. Display Items
+2. Create new Item
+3. Delete an Item
 4. Back
 
-##### Display assets screen  
+##### Display Items screen  
 
 ID, Name, State, Custody, Price Per Minute, Price Hourly, Price Daily, Price Weekly, Price Monthly  
 
-(Asset States examples: Maintenance, Available, Rented Out.)  
+(Item States examples: Maintenance, Available, Rented Out.)  
 
-##### Create new asset screen  
+##### Create new Item screen  
 
 Name: [The Name]  
 Price per minute: [The price]  
@@ -80,9 +76,9 @@ Price daily: [The price]
 Price weekly: [The price]  
 Price monthly: [The price]  
 
-##### Delete an asset screen  
+##### Delete an Item screen  
 
-Asset ID to delete: [The asset ID]  
+Item ID to delete: [The Item ID]  
 
 #### ORDERS
 1. Display orders
