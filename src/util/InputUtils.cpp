@@ -5,6 +5,8 @@
  * Date: December, 2026
  */
 
+#include "InputUtils.h"
+
 #include <iostream>
 #include <limits>
 #include <string>
