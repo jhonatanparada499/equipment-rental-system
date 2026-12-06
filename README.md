@@ -16,6 +16,34 @@
 * [High-Level Design](#High-Level-Design)
 * [Low-Level Diagram](#Low-Level-Diagram)
 
+## Project File Structure
+```
+src
+├── main.cpp
+├── controller
+│   ├── menus.cpp
+│   └── menus.h
+├── model
+│   ├── Date.cpp
+│   ├── Date.h
+│   ├── Item.cpp
+│   ├── Item.h
+│   ├── Order.cpp
+│   ├── Order.h
+│   ├── Price.cpp
+│   └── Price.h
+├── service
+│   ├── CSVDatabase.cpp
+│   ├── CSVDatabase.h
+│   ├── ItemCSVDatabase.cpp
+│   ├── ItemCSVDatabase.h
+│   ├── OrderCSVDatabase.cpp
+│   └── OrderCSVDatabase.h
+└── util
+    ├── inputUtils.cpp
+    └── inputUtils.h
+```
+
 ## Scope
 ### Inputs
 
