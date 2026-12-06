@@ -164,6 +164,7 @@ Orders Completed ($)               $32.00
 - [UML class diagrams](https://www.drawio.com/docs/diagram-types/uml/class-diagrams/)
 
 ## Future Features
+- Change the relative paths of headers accross src and reflect in cmakelists instead.
 - It would make sense to add a customers table scheme as well as a customer class
 - Future item types: Asset Stock, Inventory. Ideally, each item type would have a different table scheme.  
 
