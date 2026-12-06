@@ -24,5 +24,6 @@ set(SOURCE_FILES
     src/service/ItemCSVDatabase.cpp
     src/service/OrderCSVDatabase.cpp
     src/util/InputUtils.cpp
+  )
 
 add_executable(${PROJECT_NAME} ${SOURCE_FILES})
