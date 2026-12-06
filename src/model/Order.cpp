@@ -37,6 +37,9 @@ Date Order::getReturnDate() const { return return_date; };
 Item Order::getItem() const { return item; };
 
 // special memeber functions
-int Order::getDuration() const {};
-Price Order::getTotalPrice() const {};
-string Order::displayPriceRate() const {};
+int Order::getDuration() const { return 0; };
+Price Order::getTotalPrice() const {
+  Price p;
+  return p;
+};
+string Order::displayPriceRate() const { return "0.00/RATE"; };

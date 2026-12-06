@@ -10,7 +10,13 @@
 using namespace std;
 
 // define later if needed
-Item::Item() {};
+Item::Item() {
+  this->id = 0;
+  this->name = "DNE";
+  this->custody = "DNE";
+  // PriceDetails defaul initilized attributes of type Price
+  this->price_details = PriceDetails{};
+}
 
 Item::Item(int theId, const string &theName, const string &theCustody,
            PriceDetails thePriceDetails) {
