@@ -12,7 +12,11 @@
 
 /**
  * IMPORTANT: In CMakeLists.txt use target_include_directories to expose header
- * folders
+ * folders.
+ *
+ * IMPORTANT: memeber functions needs to be defined. current definitions are
+ * trivial.
+ *
  */
 
 using namespace std;
@@ -24,6 +28,11 @@ private:
 public:
   using CSVDatabase::CSVDatabase; // inherets constructors
 
-  bool loadRecords() { return false; };
-  string displayRecords() { return "displaying records..."; };
+  // inherited virtual funcs
+  bool loadRecords() override { return false; };
+  string displayRecords() override { return "displaying records..."; };
+
+  // new funcs
+  bool isAvailable(Item theItem) { return false; };
+  Item &createNewItem(Item theItem) {};
 };
