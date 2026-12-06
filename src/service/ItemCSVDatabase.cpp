@@ -5,8 +5,8 @@
  * Date: December, 2026
  */
 
-#include "../model/Item.cpp" // Change later in CMakeList
-#include "CSVDatabase.h"
+#include "ItemCSVDatabase.h"
+#include "../model/Item.h" // Change later in CMakeList
 #include <string>
 #include <vector>
 
@@ -21,18 +21,38 @@
 
 using namespace std;
 
-class ItemCSVDatabase : public CSVDatabase {
-private:
-  vector<Item> list_of_items;
-
-public:
-  using CSVDatabase::CSVDatabase; // inherets constructors
-
-  // inherited virtual funcs
-  bool loadRecords() override { return false; };
-  string displayRecords() override { return "displaying records..."; };
-
-  // new funcs
-  bool isAvailable(Item theItem) { return false; };
-  Item &createNewItem(Item theItem) {};
+// inherited virtual funcs
+//
+// override keyword not allowed outside class defintion: source: compiler
+bool ItemCSVDatabase::loadRecords() { return false; };
+string ItemCSVDatabase::displayRecords() {
+  return "displaying item records...";
 };
+
+bool ItemCSVDatabase::isAvailable(Item theItem) { return false; };
+
+// handles writing to file csv (appending)
+bool ItemCSVDatabase::saveItem(Item theItem) { return false; };
+
+// this function could handle ID logic for item
+Item ItemCSVDatabase::createNewItem() {
+  Item newItem;
+  list_of_items.push_back(newItem);
+
+  cout << "Item with no attributes created in vector..." << '\n';
+  return newItem;
+
+  // handle item creation questions to user
+}; // creating handles the info passed by user, the inherited "addRecord"
+// function should put the new Item in memory created by createNewItem and
+// passed to the addNewRecord function
+//
+//
+
+/**
+ * 1) Asks user for item ID
+ * 2) Removes Item from list_of_items and from csv file
+ */
+bool ItemCSVDatabase::deleteItem() { return false; };
+
+;

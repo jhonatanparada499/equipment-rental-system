@@ -5,8 +5,8 @@
  * Date: December, 2026
  */
 
-#include "../model/Order.cpp" // Change later in CMakeList
-#include "CSVDatabase.h"
+#include "OrderCSVDatabase.h"
+#include "../model/Order.h" // Change later in CMakeList
 #include <string>
 #include <vector>
 
@@ -17,19 +17,24 @@
  * trivial.
  */
 
-using namespace std;
+bool OrderCSVDatabase::loadRecords() { return false; };
 
-class OrderCSVDatabase : public CSVDatabase {
-private:
-  vector<Order> list_of_orders;
+string OrderCSVDatabase::displayRecords() {
+  return "displaying order records...";
+};
 
-public:
-  using CSVDatabase::CSVDatabase; // inherets constructors
+bool OrderCSVDatabase::saveOrder(Order theOrder) { return false; }
+Order OrderCSVDatabase::createNewOrder() {
+  Order newOrder;
+  list_of_orders.push_back(newOrder);
 
-  bool loadRecords() override { return false; };
-  string displayRecords() override { return "displaying records..."; };
+  cout << "Order with no attributes created in vector..." << '\n';
+  return newOrder;
 
-  // new funcs
-  bool isAvailable(Order theOrder) { return false; };
-  Order &createNewOrder(Order theOrder) {};
+  // handle item creation questions to user
+};
+
+bool OrderCSVDatabase::deleteOrder() {
+  cout << "Deleting an order.." << '\n';
+  return false;
 };
