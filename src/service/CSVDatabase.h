@@ -5,8 +5,13 @@
  * Date: December, 2026
  */
 
-#ifndef CSVDatabase_H
-#define CSVDatabase_H
+/**
+ * This class is purely abstract because it has only virtual mem funcs
+ *
+ */
+
+#ifndef CSVDATABASE_H
+#define CSVDATABASE_H
 
 #include <string>
 
@@ -21,14 +26,15 @@ public:
   // Constructors
   CSVDatabase();
   CSVDatabase(string thePath);
-
-  // to prevent memory leak
-  virtual ~CSVDatabase();
+  //
+  // // to prevent memory leak
+  // virtual ~CSVDatabase();
 
   // virtual functions
   // if records succesfully loaded, then status = true;
-  virtual bool loadRecords();
-  virtual string displayRecords();
+  // = 0 makes the function purely virtual
+  virtual bool loadRecords() = 0;
+  virtual string displayRecords() = 0;
 };
 
 #endif
