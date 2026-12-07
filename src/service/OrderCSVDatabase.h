@@ -14,7 +14,7 @@
 
 using namespace std;
 
-class OrderCSVDatabase : public CSVDatabase {
+class OrderCSVDatabase : public CSVDatabase<Order> {
 private:
   vector<Order> list_of_orders;
 
@@ -22,13 +22,11 @@ public:
   using CSVDatabase::CSVDatabase;
 
   // override keyword to custom implement inherited virtual function
-  string displayRecords() override;
+  string displayRecords() const override;
   bool loadRecords() override;
-
-  bool isAvailable(Order theOrder);
-  bool saveOrder(Order theOrder);
-  Order createNewOrder();
-  bool deleteOrder();
+  Order createNewRecord() override;
+  bool deleteRecord() override;
+  bool saveRecord(Order theRecord) override;
 };
 
 #endif

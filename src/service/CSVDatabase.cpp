@@ -11,5 +11,7 @@
 using namespace std;
 
 // Constructors
-CSVDatabase::CSVDatabase() {};
-CSVDatabase::CSVDatabase(string thePath) { path = thePath; };
+template <typename T> CSVDatabase<T>::CSVDatabase() : path("") {};
+
+template <typename T>
+CSVDatabase<T>::CSVDatabase(const string &thePath) : path(thePath) {};

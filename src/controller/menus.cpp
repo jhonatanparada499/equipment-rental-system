@@ -5,10 +5,15 @@
  * Date: December, 2026
  */
 
+/**
+ * IMPORTANT: Don't forget to delete pointers created in this file at the end
+ */
+
 #include "menus.h"
 
 #include "../util/InputUtils.h"
 
+#include "../service/CSVDatabase.h"
 #include "../service/ItemCSVDatabase.h"
 #include "../service/OrderCSVDatabase.h"
 
@@ -23,8 +28,8 @@ using namespace std;
 const string ITEMCSVPATH = "../../data/items.csv";
 const string ORDERCSVPATH = "../../data/orders.csv";
 
-ItemCSVDatabase itemCSVDatabase(ITEMCSVPATH);
-OrderCSVDatabase orderCSVDatabase(ORDERCSVPATH);
+CSVDatabase<Item> *itemCSVDatabase = new ItemCSVDatabase(ITEMCSVPATH);
+CSVDatabase<Order> *orderCSVDatabase = new OrderCSVDatabase(ORDERCSVPATH);
 
 void showMainMenu() {
   cout << "1. Dashboard" << '\n';
@@ -89,19 +94,19 @@ void itemsMenu() {
     int choice = InputUtils::getInt("> ", 0, 3);
     switch (choice) {
     case 1:
-      itemCSVDatabase.displayRecords();
+      itemCSVDatabase->displayRecords();
       break;
     case 2: {
       /**
        * The reason why saveItem is not called inside createNewItem is to have a
        * more modular code in case the program is developed further.
        */
-      Item newItem = itemCSVDatabase.createNewItem();
-      itemCSVDatabase.saveItem(newItem);
+      Item newItem = itemCSVDatabase->createNewRecord();
+      itemCSVDatabase->saveRecord(newItem);
       break;
     }
     case 3:
-      itemCSVDatabase.deleteItem();
+
       break;
 
     case 0:
@@ -125,15 +130,15 @@ void ordersMenu() {
     int choice = InputUtils::getInt("> ", 0, 3);
     switch (choice) {
     case 1:
-      orderCSVDatabase.displayRecords();
+      orderCSVDatabase->displayRecords();
       break;
     case 2: {
-      Order newOrder = orderCSVDatabase.createNewOrder();
-      orderCSVDatabase.saveOrder(newOrder);
+      Order newOrder = orderCSVDatabase->createNewRecord();
+      orderCSVDatabase->saveRecord(newOrder);
       break;
     }
     case 3:
-      orderCSVDatabase.deleteOrder();
+      orderCSVDatabase->deleteRecord();
       break;
 
     case 0:

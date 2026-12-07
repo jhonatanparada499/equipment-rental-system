@@ -14,20 +14,20 @@
 
 using namespace std;
 
-class ItemCSVDatabase : public CSVDatabase {
+class ItemCSVDatabase : public CSVDatabase<Item> {
 private:
   vector<Item> list_of_items;
 
 public:
+  // inherets base class constructor
   using CSVDatabase::CSVDatabase;
 
-  string displayRecords() override;
+  // virtual important functions
+  string displayRecords() const override;
   bool loadRecords() override;
-
-  bool isAvailable(Item theItem);
-  bool saveItem(Item theItem);
-  Item createNewItem();
-  bool deleteItem();
+  Item createNewRecord() override;
+  bool deleteRecord() override;
+  bool saveRecord(Item theRecord) override;
 };
 
 #endif

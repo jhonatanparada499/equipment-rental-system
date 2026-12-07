@@ -19,7 +19,7 @@
 
 bool OrderCSVDatabase::loadRecords() { return false; };
 
-string OrderCSVDatabase::displayRecords() {
+string OrderCSVDatabase::displayRecords() const {
   return "displaying order records...";
 };
 

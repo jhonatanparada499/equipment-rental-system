@@ -17,15 +17,15 @@
 
 using namespace std;
 
-class CSVDatabase {
-private:
+template <typename T> class CSVDatabase {
+protected:
   bool status;
   string path;
 
 public:
   // Constructors
   CSVDatabase();
-  CSVDatabase(string thePath);
+  CSVDatabase(const string &thePath);
   //
   // // to prevent memory leak
   // virtual ~CSVDatabase();
@@ -34,7 +34,15 @@ public:
   // if records succesfully loaded, then status = true;
   // = 0 makes the function purely virtual
   virtual bool loadRecords() = 0;
-  virtual string displayRecords() = 0;
+
+  // it makes sense making this virtual function const since displaying doesn't
+  // change attributes
+  virtual string displayRecords() const = 0;
+
+  virtual T createNewRecord() = 0;
+
+  virtual bool deleteRecord() = 0;
+  virtual bool saveRecord(T theRecord) = 0;
 };
 
 #endif

@@ -25,7 +25,7 @@ using namespace std;
 //
 // override keyword not allowed outside class defintion: source: compiler
 bool ItemCSVDatabase::loadRecords() { return false; };
-string ItemCSVDatabase::displayRecords() {
+string ItemCSVDatabase::displayRecords() const {
   return "displaying item records...";
 };
 
