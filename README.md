@@ -2,6 +2,8 @@
 
 ![UML Diagram](./docs/imgs/uml-diagram.drawio.png)
 
+Current status: Still needs to define loadRecords for items.
+
 ## Table of Contents
 * [Scope](#Scope)
   * [Inputs](#Inputs)
