@@ -45,4 +45,10 @@ public:
   virtual bool saveRecord(T theRecord) = 0;
 };
 
+// Constructors
+template <typename T> CSVDatabase<T>::CSVDatabase() : path("") {};
+
+template <typename T>
+CSVDatabase<T>::CSVDatabase(const string &thePath) : path(thePath) {};
+
 #endif
