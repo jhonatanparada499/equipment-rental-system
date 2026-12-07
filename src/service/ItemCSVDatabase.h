@@ -20,7 +20,7 @@ private:
 
 public:
   // inherets base class constructor
-  using CSVDatabase::CSVDatabase;
+  ItemCSVDatabase(const string &thePath);
 
   // virtual important functions
   string displayRecords() const override;

@@ -21,10 +21,17 @@
 
 using namespace std;
 
+ItemCSVDatabase::ItemCSVDatabase(const string &thePath)
+    : CSVDatabase<Item>(thePath) {
+  if (!loadRecords()) {
+    status = false;
+  }
+}
 // inherited virtual funcs
 //
 // override keyword not allowed outside class defintion: source: compiler
 bool ItemCSVDatabase::loadRecords() { return false; };
+
 string ItemCSVDatabase::displayRecords() const {
   return "displaying item records...";
 };
