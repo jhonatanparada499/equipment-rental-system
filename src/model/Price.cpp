@@ -20,6 +20,6 @@ Price::Price(int theBill, int theCent) {
   this->cent = theCent;
 }
 
-string Price::displayTotal() const {
+string Price::toString() const {
   return to_string(bill) + "." + to_string(cent) + "$";
 }

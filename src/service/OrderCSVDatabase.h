@@ -22,7 +22,7 @@ public:
   using CSVDatabase::CSVDatabase;
 
   // override keyword to custom implement inherited virtual function
-  string displayRecords() const override;
+  void displayRecords() const override;
   bool loadRecords() override;
   Order createNewRecord() override;
   bool deleteRecord() override;

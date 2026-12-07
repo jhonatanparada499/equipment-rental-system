@@ -7,7 +7,6 @@
 
 #include "OrderCSVDatabase.h"
 #include "../model/Order.h" // Change later in CMakeList
-#include <string>
 #include <vector>
 
 /**
@@ -19,8 +18,8 @@
 
 bool OrderCSVDatabase::loadRecords() { return false; };
 
-string OrderCSVDatabase::displayRecords() const {
-  return "displaying order records...";
+void OrderCSVDatabase::displayRecords() const {
+  cout << "displaying order records" << '\n';
 };
 
 bool OrderCSVDatabase::saveRecord(Order theOrder) { return false; }

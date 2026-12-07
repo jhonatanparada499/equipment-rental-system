@@ -30,7 +30,7 @@ public:
   Price(int theBill, int theCent);
 
   // Const getters (they do not change the object)
-  string displayTotal() const; // example: 12.33$
+  string toString() const; // example: 12.33$
 };
 
 #endif

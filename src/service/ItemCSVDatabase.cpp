@@ -7,8 +7,6 @@
 
 #include "ItemCSVDatabase.h"
 #include "../model/Item.h" // Change later in CMakeList
-#include <string>
-#include <vector>
 
 /**
  * IMPORTANT: In CMakeLists.txt use target_include_directories to expose header
@@ -32,8 +30,33 @@ ItemCSVDatabase::ItemCSVDatabase(const string &thePath)
 // override keyword not allowed outside class defintion: source: compiler
 bool ItemCSVDatabase::loadRecords() { return false; };
 
-string ItemCSVDatabase::displayRecords() const {
-  return "displaying item records...";
+void ItemCSVDatabase::displayRecords() const {
+  // handle status, check if csv is loaded
+  if (!status) {
+    cout << "Items were not loaded" << '\n';
+  }
+
+  // print the Records
+  // TABLE HEADER
+  cout << "ID" << " ";
+  cout << "Name" << " ";
+  cout << "Custody" << " ";
+  cout << "Per Minute" << " ";
+  cout << "Hourly" << " ";
+  cout << "Daily" << " ";
+  cout << "Weekly" << " ";
+  cout << "Monthly" << '\n';
+  // TABLE VALUES
+  for (const auto &[id, item] : list_of_items) {
+    cout << id << " ";
+    cout << item.getItemName() << " ";
+    cout << item.getCustody() << " ";
+    cout << item.price_details.per_minute.toString() << " ";
+    cout << item.price_details.hourly.toString() << " ";
+    cout << item.price_details.daily.toString() << " ";
+    cout << item.price_details.weekly.toString() << " ";
+    cout << item.price_details.monthly.toString() << " ";
+  }
 };
 
 // handles writing to file csv (appending)
@@ -41,8 +64,13 @@ bool ItemCSVDatabase::saveRecord(Item theItem) { return false; };
 
 // this function could handle ID logic for item
 Item ItemCSVDatabase::createNewRecord() {
+  // propmt user for item attributes. YES, INCLUDING THE ID,
+  // it makes sense becaues when entering produces, a scanner may be used
+  // handle automatic id logic later
+
   Item newItem;
-  list_of_items.push_back(newItem);
+  // emplace func doesn't require pair
+  list_of_items.emplace(newItem.getId(), newItem);
 
   cout << "Item with no attributes created in vector..." << '\n';
   return newItem;

@@ -28,6 +28,8 @@ private:
   int id;
   string name;
   string custody;
+
+public:
   PriceDetails price_details;
 
 public:

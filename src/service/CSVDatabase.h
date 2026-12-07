@@ -37,7 +37,7 @@ public:
 
   // it makes sense making this virtual function const since displaying doesn't
   // change attributes
-  virtual string displayRecords() const = 0;
+  virtual void displayRecords() const = 0;
 
   virtual T createNewRecord() = 0;
 

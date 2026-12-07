@@ -10,20 +10,22 @@
 
 #include "../model/Item.h" // Change later in CMakeList
 #include "CSVDatabase.h"
-#include <vector>
+#include <unordered_map> // for O(1)
 
+// more efficient than imporitng the whole std to header files
 using std::string;
+using std::unordered_map;
 
 class ItemCSVDatabase : public CSVDatabase<Item> {
 private:
-  vector<Item> list_of_items;
+  unordered_map<int, Item> list_of_items;
 
 public:
   // inherets base class constructor
   ItemCSVDatabase(const string &thePath);
 
   // virtual important functions
-  string displayRecords() const override;
+  void displayRecords() const override;
   bool loadRecords() override;
   Item createNewRecord() override;
   bool deleteRecord() override;
