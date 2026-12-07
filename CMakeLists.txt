@@ -20,7 +20,6 @@ set(SOURCE_FILES
     src/model/Item.cpp
     src/model/Order.cpp
     src/model/Price.cpp
-    src/service/CSVDatabase.cpp
     src/service/ItemCSVDatabase.cpp
     src/service/OrderCSVDatabase.cpp
     src/util/InputUtils.cpp
