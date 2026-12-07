@@ -12,7 +12,7 @@
 #include "CSVDatabase.h"
 #include <vector>
 
-using namespace std;
+using std::string;
 
 class ItemCSVDatabase : public CSVDatabase<Item> {
 private:

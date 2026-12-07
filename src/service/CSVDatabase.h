@@ -15,7 +15,7 @@
 
 #include <string>
 
-using namespace std;
+using std::string;
 
 template <typename T> class CSVDatabase {
 protected:
@@ -26,9 +26,9 @@ public:
   // Constructors
   CSVDatabase();
   CSVDatabase(const string &thePath);
-  //
-  // // to prevent memory leak
-  // virtual ~CSVDatabase();
+
+  // to prevent memory leak
+  virtual ~CSVDatabase() = default;
 
   // virtual functions
   // if records succesfully loaded, then status = true;
@@ -46,7 +46,8 @@ public:
 };
 
 // Constructors
-template <typename T> CSVDatabase<T>::CSVDatabase() : path("") {};
+template <typename T>
+CSVDatabase<T>::CSVDatabase() : status(false), path("") {};
 
 template <typename T>
 CSVDatabase<T>::CSVDatabase(const string &thePath) : path(thePath) {};

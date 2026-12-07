@@ -9,7 +9,7 @@
 #define INPUT_UTILS_H
 
 #include <string>
-using namespace std;
+using std::string;
 
 namespace InputUtils {
 
