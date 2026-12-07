@@ -23,8 +23,8 @@ string OrderCSVDatabase::displayRecords() const {
   return "displaying order records...";
 };
 
-bool OrderCSVDatabase::saveOrder(Order theOrder) { return false; }
-Order OrderCSVDatabase::createNewOrder() {
+bool OrderCSVDatabase::saveRecord(Order theOrder) { return false; }
+Order OrderCSVDatabase::createNewRecord() {
   Order newOrder;
   list_of_orders.push_back(newOrder);
 
@@ -34,7 +34,7 @@ Order OrderCSVDatabase::createNewOrder() {
   // handle item creation questions to user
 };
 
-bool OrderCSVDatabase::deleteOrder() {
+bool OrderCSVDatabase::deleteRecord() {
   cout << "Deleting an order.." << '\n';
   return false;
 };

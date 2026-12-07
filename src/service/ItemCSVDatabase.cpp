@@ -29,13 +29,11 @@ string ItemCSVDatabase::displayRecords() const {
   return "displaying item records...";
 };
 
-bool ItemCSVDatabase::isAvailable(Item theItem) { return false; };
-
 // handles writing to file csv (appending)
-bool ItemCSVDatabase::saveItem(Item theItem) { return false; };
+bool ItemCSVDatabase::saveRecord(Item theItem) { return false; };
 
 // this function could handle ID logic for item
-Item ItemCSVDatabase::createNewItem() {
+Item ItemCSVDatabase::createNewRecord() {
   Item newItem;
   list_of_items.push_back(newItem);
 
@@ -53,6 +51,6 @@ Item ItemCSVDatabase::createNewItem() {
  * 1) Asks user for item ID
  * 2) Removes Item from list_of_items and from csv file
  */
-bool ItemCSVDatabase::deleteItem() { return false; };
+bool ItemCSVDatabase::deleteRecord() { return false; };
 
 ;
