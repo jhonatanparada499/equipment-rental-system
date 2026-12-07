@@ -33,7 +33,6 @@ src
 │   ├── Price.cpp
 │   └── Price.h
 ├── service
-│   ├── CSVDatabase.cpp
 │   ├── CSVDatabase.h
 │   ├── ItemCSVDatabase.cpp
 │   ├── ItemCSVDatabase.h
@@ -139,12 +138,12 @@ Order ID to delete: [The order ID]
 ##### Display summary screen  
 
 Overall Stats  
-Active orders                           4  
-Past orders                           300  
+Active orders---------------------------4  
+Past orders---------------------------300  
 
 Overall Stats  
-Orders Rented Out ($)           $1,496.00  
-Orders Completed ($)               $32.00  
+Orders Rented Out ($)-----------$1,496.00  
+Orders Completed ($)---------------$32.00  
 
 ### Scheme Tables
 #### ITEMS
@@ -152,7 +151,7 @@ Orders Completed ($)               $32.00
 | - | - | - | - | - | - | - | - |
 
 #### ORDERS
-| id(automatic) | customer | rent_out_date | return_date | item | rate
+| order_number(automatic) | customer | rent_out_date | return_date | item_id | rate
 | - | - | - | - | - | - |
 
 ## Sources
