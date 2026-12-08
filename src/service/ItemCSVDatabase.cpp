@@ -7,6 +7,10 @@
 
 #include "ItemCSVDatabase.h"
 #include "../model/Item.h" // Change later in CMakeList
+#include <exception>
+#include <fstream>
+#include <sstream>
+#include <string>
 
 /**
  * IMPORTANT: In CMakeLists.txt use target_include_directories to expose header
@@ -21,19 +25,93 @@ using namespace std;
 
 ItemCSVDatabase::ItemCSVDatabase(const string &thePath)
     : CSVDatabase<Item>(thePath) {
+  cout << "Constructing ItemCSVDatabase first time" << '\n';
   if (!loadRecords()) {
+    cout << "loadRecords returned false" << '\n';
     status = false;
+  } else {
+    status = true;
   }
+  cout << "status is " << status << '\n';
 }
 // inherited virtual funcs
 //
 // override keyword not allowed outside class defintion: source: compiler
-bool ItemCSVDatabase::loadRecords() { return false; };
+// loadRecords() assume a database is only loaded once in a program
+bool ItemCSVDatabase::loadRecords() {
+  ifstream file(path);
+  if (!file) {
+    cout << "CSV File not found" << '\n';
+    return false;
+  }
+
+  string line;
+
+  // skips header row
+  getline(file, line);
+  // returns false if csv file is empty
+  cout << line << '\n';
+  if (line.empty()) {
+    cout << "the line is empty" << '\n';
+    return false;
+  }
+
+  while (getline(file, line)) {
+    // add logic to skip empty lines in future
+
+    // vars to read each record to
+    int id = 0;
+    string string_id;
+    string name;
+    string custody;
+
+    PriceDetails priceDetails;
+    string price_per_minute;
+    string price_hourly;
+    string price_daily;
+    string price_weekly;
+    string price_monthly;
+
+    // assigning values from csv fields to temp vars
+    stringstream ss(line);
+    getline(ss, string_id, ',');
+    getline(ss, name, ',');
+    getline(ss, custody, ',');
+    getline(ss, price_per_minute, ',');
+    getline(ss, price_hourly, ',');
+    getline(ss, price_daily, ',');
+    getline(ss, price_weekly, ',');
+    getline(ss, price_monthly, ',');
+
+    // attempting to convert id and creating Price objects
+    try {
+      id = stoi(string_id);
+      priceDetails = {Price(price_per_minute), Price(price_hourly),
+                      Price(price_daily), Price(price_weekly),
+                      Price(price_monthly)};
+    } catch (const exception &e) {
+      cerr << "Error reading line: " << line << '\n';
+      cerr << e.what() << '\n';
+      continue;
+    }
+
+    // Create Item objecst and insert or assign into list_of_items
+    Item item(id, name, custody, priceDetails);
+
+    // move is used to avoid overhead in copying item object again
+    // Don't attempt to access item or modify item after this move operation
+    list_of_items.insert_or_assign(id, std::move(item));
+  }
+
+  return true;
+};
 
 void ItemCSVDatabase::displayRecords() const {
   // handle status, check if csv is loaded
-  if (!status) {
+  cout << "displaying records" << '\n';
+  if (list_of_items.empty()) {
     cout << "Items were not loaded" << '\n';
+    return;
   }
 
   // print the Records
@@ -56,6 +134,8 @@ void ItemCSVDatabase::displayRecords() const {
     cout << item.price_details.daily.toString() << " ";
     cout << item.price_details.weekly.toString() << " ";
     cout << item.price_details.monthly.toString() << " ";
+
+    cout << '\n'; // line break
   }
 };
 
