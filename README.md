@@ -2,7 +2,7 @@
 
 ![UML Diagram](./docs/imgs/uml-diagram.drawio.png)
 
-Current status: Still needs to define loadRecords for items.
+Current status: Define deleteRecord in ItemCSVDatabase and use similar implementation from saveRecord, createNewRecord, displayRecords already defined in ItemCSVDatabase  
 
 ## Table of Contents
 * [Requirements](#Requirements)
