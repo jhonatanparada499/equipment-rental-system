@@ -20,13 +20,12 @@
 #include "../model/Item.h"
 #include "../model/Order.h"
 
-#include <iostream>
 using namespace std;
 
 // loading data from csv including orders and items
 
-const string ITEMCSVPATH = "../../data/items.csv";
-const string ORDERCSVPATH = "../../data/orders.csv";
+const string ITEMCSVPATH = "data/items.csv";
+const string ORDERCSVPATH = "data/orders.csv";
 
 CSVDatabase<Item> *itemCSVDatabase = new ItemCSVDatabase(ITEMCSVPATH);
 CSVDatabase<Order> *orderCSVDatabase = new OrderCSVDatabase(ORDERCSVPATH);
