@@ -51,5 +51,25 @@ int getInt(string str, int min, int max) {
     }
   }
 }
+int getInt(string str, int min) {
+  int number;
+  while (true) {
+    cout << str;
+    cin >> number;
+
+    if (cin.fail()) {
+      cin.clear(); // reset cin
+      cin.ignore(numeric_limits<streamsize>::max(),
+                 '\n'); // throw away bad input
+      cout << "Invalid input. Please enter a number." << endl;
+    } else if (number < min) {
+      cin.ignore(numeric_limits<streamsize>::max(), '\n');
+      cout << "Enter a positive number" << endl;
+    } else {
+      // remove the leftover Enter key so getline works next time
+      cin.ignore(numeric_limits<streamsize>::max(), '\n');
+      return number;
+    }
+  }
 
 } // namespace InputUtils

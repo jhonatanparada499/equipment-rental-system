@@ -8,7 +8,9 @@
 #ifndef INPUT_UTILS_H
 #define INPUT_UTILS_H
 
+#include "../model/Price.h"
 #include <string>
+
 using std::string;
 
 namespace InputUtils {
@@ -18,6 +20,11 @@ string getText(string str);
 
 // Asks for a whole number between min and max.
 int getInt(string str, int min, int max);
+
+// overloaded function
+int getInt(string str, int min);
+
+Price getPrice(string str);
 
 } // namespace InputUtils
 
