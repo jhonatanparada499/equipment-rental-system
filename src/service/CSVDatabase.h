@@ -13,8 +13,10 @@
 #ifndef CSVDATABASE_H
 #define CSVDATABASE_H
 
+#include <iostream>
 #include <string>
 
+using std::cout;
 using std::string;
 
 template <typename T> class CSVDatabase {
@@ -46,10 +48,11 @@ public:
 };
 
 // Constructors
-template <typename T>
-CSVDatabase<T>::CSVDatabase() : status(false), path("") {};
+template <typename T> CSVDatabase<T>::CSVDatabase() : status(false), path(""){};
 
 template <typename T>
-CSVDatabase<T>::CSVDatabase(const string &thePath) : path(thePath) {};
+CSVDatabase<T>::CSVDatabase(const string &thePath) : path(thePath) {
+  cout << "CSVDatabase constructor called" << '\n';
+};
 
 #endif
