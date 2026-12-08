@@ -5,6 +5,8 @@
 Current status: Still needs to define loadRecords for items.
 
 ## Table of Contents
+* [Requirements](#Requirements)
+* [Quick Start](#Quick-Start)
 * [Scope](#Scope)
   * [Inputs](#Inputs)
   * [Outputs](#Outputs)
@@ -15,8 +17,19 @@ Current status: Still needs to define loadRecords for items.
 * [Scheme Tables](#Scheme-Tables)
 * [Sources](#Sources)
 * [Future Features](#Future-Features)
-* [High-Level Design](#High-Level-Design)
-* [Low-Level Diagram](#Low-Level-Diagram)
+* [High-Level Design](#High-Level-Design) (Working...)
+* [Low-Level Diagram](#Low-Level-Diagram) (Working...)
+
+## Requirements
+- cmake
+- C/C++ compiler such as g++
+
+## Quick Start
+```
+$ cmake -B build # Run only once
+$ cmake --build build
+$ ./build/equipment-rental-system
+```
 
 ## Project File Structure
 ```
