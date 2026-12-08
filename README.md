@@ -1,8 +1,12 @@
+**IMPORTANT:** In this repo, a lot of model and service files are not defined yet. If you want to see a complete functioning program, please visit Tazim's repo of this project.  
+
+Tazim's Repository: https://github.com/tazimahmed999/equipment-rental-systemV2/tree/v2/equipment-rental-system_V2/  
+
 # Equipment Rental System
 
-![UML Diagram](./docs/imgs/uml-diagram.drawio.png)
+A CLI program to manage rental items and their orders.
 
-Current status: Define deleteRecord in ItemCSVDatabase and use similar implementation from saveRecord, createNewRecord, displayRecords already defined in ItemCSVDatabase  
+![UML Diagram](./docs/imgs/uml-diagram.drawio.png)
 
 ## Table of Contents
 * [Requirements](#Requirements)
