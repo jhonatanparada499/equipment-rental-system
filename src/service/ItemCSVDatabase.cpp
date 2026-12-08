@@ -7,6 +7,7 @@
 
 #include "ItemCSVDatabase.h"
 #include "../model/Item.h" // Change later in CMakeList
+#include "../util/InputUtils.h"
 #include <exception>
 #include <fstream>
 #include <sstream>
@@ -109,7 +110,7 @@ bool ItemCSVDatabase::loadRecords() {
 void ItemCSVDatabase::displayRecords() const {
   // handle status, check if csv is loaded
   cout << "displaying records" << '\n';
-  if (list_of_items.empty()) {
+  if (!status) {
     cout << "Items were not loaded" << '\n';
     return;
   }
@@ -133,28 +134,66 @@ void ItemCSVDatabase::displayRecords() const {
     cout << item.price_details.hourly.toString() << " ";
     cout << item.price_details.daily.toString() << " ";
     cout << item.price_details.weekly.toString() << " ";
-    cout << item.price_details.monthly.toString() << " ";
+    cout << item.price_details.monthly.toString();
 
     cout << '\n'; // line break
   }
 };
 
 // handles writing to file csv (appending)
-bool ItemCSVDatabase::saveRecord(Item theItem) { return false; };
+bool ItemCSVDatabase::saveRecord(Item theItem) {
+  // IMPORTANT TO USE IOS::APP to avoid deleting records by accident
+  ofstream outFile(path, ios::app);
+  if (!outFile.is_open()) {
+    cout << "Error trying to write to file" << '\n';
+    return false;
+  }
+
+  outFile << theItem.getId() << ",";
+  outFile << theItem.getItemName() << ",";
+  outFile << theItem.getCustody() << ",";
+  outFile << theItem.price_details.per_minute.toString() << ",";
+  outFile << theItem.price_details.hourly.toString() << ",";
+  outFile << theItem.price_details.daily.toString() << ",";
+  outFile << theItem.price_details.weekly.toString() << ",";
+  outFile << theItem.price_details.monthly.toString();
+  outFile << '\n'; // line break
+
+  return true;
+};
 
 // this function could handle ID logic for item
 Item ItemCSVDatabase::createNewRecord() {
   // propmt user for item attributes. YES, INCLUDING THE ID,
   // it makes sense becaues when entering produces, a scanner may be used
   // handle automatic id logic later
+  //
+  int id = 0;
+  string name;
+  string custody;
+  PriceDetails priceDetails;
 
-  Item newItem;
-  // emplace func doesn't require pair
-  list_of_items.emplace(newItem.getId(), newItem);
+  id = InputUtils::getInt("Enter ID: ", 0);
+  name = InputUtils::getText("Enter name: ");
+  custody = InputUtils::getText("Enter custody: ");
+  priceDetails = {InputUtils::getPrice("Enter Price per minute: "),
+                  InputUtils::getPrice("Enter price Hourly: "),
+                  InputUtils::getPrice("Enter price daily: "),
+                  InputUtils::getPrice("Enter price weekly: "),
+                  InputUtils::getPrice("Enter price monthly: ")
 
-  cout << "Item with no attributes created in vector..." << '\n';
-  return newItem;
+  };
 
+  Item newItem(id, name, custody, priceDetails);
+
+  // maybe call the saveRecord function here to write to csv file
+  // saveRecord(newItem);
+
+  list_of_items.insert_or_assign(id, std::move(newItem));
+  cout << "Item created successfully" << '\n';
+
+  // return the Item objec
+  return list_of_items.find(id)->second;
   // handle item creation questions to user
 }; // creating handles the info passed by user, the inherited "addRecord"
 // function should put the new Item in memory created by createNewItem and
