@@ -71,5 +71,102 @@ int getInt(string str, int min) {
       return number;
     }
   }
+}
+Price getPrice(string str) {
+  int bill = 0;
+  int cent = 0;
+  string input;
+
+  while (true) {
+    cout << str;
+    cin >> input;
+
+    // first condition: there must be a dot in string
+    string::size_type dotIndex = input.find('.');
+    // checks that there is only one dot in the input string
+
+    // conditions 1) if no dot is found
+    if (dotIndex == string::npos) {
+      cin.clear();
+      cin.ignore(numeric_limits<streamsize>::max(), '\n');
+      cout << "Invalid input. Please enter a dot to separate bill and cents."
+           << endl;
+      continue;
+    }
+
+    // condition 2) more than two dots in input
+    if (dotIndex != input.rfind('.')) {
+      cin.clear();
+      cin.ignore(numeric_limits<streamsize>::max(), '\n');
+      cout << "Invalid input. Please enter one dot only." << endl;
+      continue;
+    }
+
+    // at this point of program, input is something like x.x
+    string::size_type begIndex = 0;
+    string bill_str = input.substr(begIndex, dotIndex);
+
+    // sanitize case user decides skip bill as in ".32"
+    if (bill_str[begIndex] == '.') {
+      bill_str = "0";
+    }
+
+    try {
+      // condtion 3) bill_st must be a valid int
+      bill = stoi(bill_str);
+    } catch (const std::exception &e) {
+      cin.clear();
+      cin.ignore(numeric_limits<streamsize>::max(), '\n');
+      cout << "Invalid input. Please enter a valid integer as bill." << endl;
+      continue;
+    }
+
+    // condition 4) check that bill is positve
+    if (bill < 0) {
+      cin.clear();
+      cin.ignore(numeric_limits<streamsize>::max(), '\n');
+      cout << "Invalid input. Please enter a positive bill." << endl;
+      continue;
+    }
+
+    // VALIDATE CENTS
+
+    // condtion 1)
+    // validate dot is not the last char in input
+    if (input[dotIndex] == input.back()) {
+      cin.clear();
+      cin.ignore(numeric_limits<streamsize>::max(), '\n');
+      cout << "Invalid input. Please enter cents." << endl;
+      continue;
+    }
+
+    // at this point the input is "[INTEGER].b"
+    string cent_str = input.substr(dotIndex + 1);
+
+    try {
+      // condtion 2) cent_st must be a valid int
+      cent = stoi(cent_str);
+    } catch (const std::exception &e) {
+      cin.clear();
+      cin.ignore(numeric_limits<streamsize>::max(), '\n');
+      cout << "Invalid input. Please enter a valid integer as cent." << endl;
+      continue;
+    }
+
+    // condition 3) check that cent is within 0 - 99
+    if (cent < 0 || cent > 99) {
+      cin.clear();
+      cin.ignore(numeric_limits<streamsize>::max(), '\n');
+      cout << "Invalid input. Please enter cent from 0 to 99." << endl;
+      continue;
+    }
+
+    // at this point we have something like [INTEGER].[INTEGER]
+    // so we break the while loop
+    break;
+  }
+
+  return Price(bill, cent);
+}
 
 } // namespace InputUtils
