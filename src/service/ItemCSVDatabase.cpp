@@ -188,6 +188,7 @@ Item ItemCSVDatabase::createNewRecord() {
 
   // maybe call the saveRecord function here to write to csv file
   // saveRecord(newItem);
+  saveRecord(newItem);
 
   list_of_items.insert_or_assign(id, std::move(newItem));
   cout << "Item created successfully" << '\n';
@@ -195,7 +196,9 @@ Item ItemCSVDatabase::createNewRecord() {
   // return the Item objec
   return list_of_items.find(id)->second;
   // handle item creation questions to user
-}; // creating handles the info passed by user, the inherited "addRecord"
+};
+
+// creating handles the info passed by user, the inherited "addRecord"
 // function should put the new Item in memory created by createNewItem and
 // passed to the addNewRecord function
 //
@@ -205,6 +208,41 @@ Item ItemCSVDatabase::createNewRecord() {
  * 1) Asks user for item ID
  * 2) Removes Item from list_of_items and from csv file
  */
-bool ItemCSVDatabase::deleteRecord() { return false; };
+bool ItemCSVDatabase::deleteRecord() {
+  int id = -1;
+  while (true) {
+    id = InputUtils::getInt("Enter Id of item to delete: ", 0);
+    auto it = list_of_items.find(id);
+    if (it != list_of_items.end()) {
+      break;
+    }
+    cout << "Item with ID " << id << " was not found. Try again." << '\n';
+  }
 
-;
+  // erase the item from memory
+  list_of_items.erase(id);
+
+  // lazy implementation: write everything in list_of_items to the csv
+  // remove from the csv file
+  // clean file and add header
+  ofstream outFile(path);
+  outFile << "id" << ",";
+  outFile << "name" << ",";
+  outFile << "custody" << ",";
+  outFile << "price_per_minute" << ",";
+  outFile << "price_hourly" << ",";
+  outFile << "price_daily" << ",";
+  outFile << "price_weekly" << ",";
+  outFile << "price_monthly" << '\n';
+
+  outFile.close(); // importnat because saveRecord uses this file
+
+  // call saveRecord on the unordered_map to reflect active items
+  for (const auto &[id, item] : list_of_items) {
+    saveRecord(item);
+  }
+
+  cout << "Item deleted successfully" << '\n';
+  return true;
+};
+// validate that id exists in list_of_items

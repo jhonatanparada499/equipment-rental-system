@@ -95,17 +95,15 @@ void itemsMenu() {
     case 1:
       itemCSVDatabase->displayRecords();
       break;
-    case 2: {
+    case 2:
       /**
        * The reason why saveItem is not called inside createNewItem is to have a
        * more modular code in case the program is developed further.
        */
-      Item newItem = itemCSVDatabase->createNewRecord();
-      itemCSVDatabase->saveRecord(newItem);
+      itemCSVDatabase->createNewRecord();
       break;
-    }
     case 3:
-
+      itemCSVDatabase->deleteRecord();
       break;
 
     case 0:

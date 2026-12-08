@@ -34,5 +34,5 @@ string Price::toString() const {
   string bill_str = to_string(bill); // could be zero
   string cent_str = to_string(cent); // could be zero
 
-  return bill_str + "." + cent_str + "$";
+  return bill_str + "." + cent_str;
 }
