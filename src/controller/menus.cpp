@@ -133,6 +133,8 @@ void ordersMenu() {
       break;
     case 2: {
       Order newOrder = orderCSVDatabase->createNewRecord();
+      // segmentation here. saveRecord could be called inside createNewRecord,
+      // but we break it down to keep the code modular
       orderCSVDatabase->saveRecord(newOrder);
       break;
     }
