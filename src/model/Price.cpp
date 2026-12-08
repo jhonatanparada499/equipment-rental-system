@@ -15,11 +15,24 @@ Price::Price() {
   this->cent = 0;
 }
 
+// constructor used to build Price object from string such as 1.23 or 4.00
+Price::Price(const string &theFullPrice) {
+  // temp vars to extract bill
+  string::size_type dotIndex = theFullPrice.find('.');
+  string::size_type begIndex = 0;
+
+  this->bill = stoi(theFullPrice.substr(begIndex, dotIndex));
+  this->cent = stoi(theFullPrice.substr(dotIndex + 1));
+}
+
 Price::Price(int theBill, int theCent) {
   this->bill = theBill;
   this->cent = theCent;
 }
 
 string Price::toString() const {
-  return to_string(bill) + "." + to_string(cent) + "$";
+  string bill_str = to_string(bill); // could be zero
+  string cent_str = to_string(cent); // could be zero
+
+  return bill_str + "." + cent_str + "$";
 }

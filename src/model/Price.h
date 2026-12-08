@@ -27,6 +27,7 @@ private:
 public:
   // Constructors
   Price();
+  Price(const string &theFullPrice);
   Price(int theBill, int theCent);
 
   // Const getters (they do not change the object)
