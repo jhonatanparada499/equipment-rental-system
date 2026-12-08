@@ -39,10 +39,10 @@ int getInt(string str, int min, int max) {
       cin.clear(); // reset cin
       cin.ignore(numeric_limits<streamsize>::max(),
                  '\n'); // throw away bad input
-      cout << "  Invalid input. Please enter a number." << endl;
+      cout << "Invalid input. Please enter a number." << endl;
     } else if (number < min || number > max) {
       cin.ignore(numeric_limits<streamsize>::max(), '\n');
-      cout << "  Please enter a number from " << min << " to " << max << "."
+      cout << "Please enter a number from " << min << " to " << max << "."
            << endl;
     } else {
       // remove the leftover Enter key so getline works next time
