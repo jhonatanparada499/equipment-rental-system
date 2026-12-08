@@ -1,0 +1,4 @@
+order_number,customer,rent_out_date,return_date,item,price_rate
+1,John Smith,2026-11-20,2026-11-23,2,DAILY
+2,Maria Lopez,2026-12-05,2026-12-19,3,WEEKLY
+3,jhon,2026-12-01,2026-12-15,1,DAILY
